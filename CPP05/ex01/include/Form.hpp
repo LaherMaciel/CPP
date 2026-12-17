@@ -40,6 +40,7 @@ class Form
 				virtual const char* what() const throw();
 		};
 
+		Form();
 		Form(const std::string& name, const int gradeToSign,
 			const int gradeToExecute);
 		Form(const Form& other);

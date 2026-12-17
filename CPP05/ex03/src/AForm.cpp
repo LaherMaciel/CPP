@@ -13,6 +13,11 @@
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 
+AForm::AForm(): _name("Default"), _isSigned(false),
+	_gradeToSign(LOWEST_GRADE), _gradeToExecute(LOWEST_GRADE)
+{
+}
+
 AForm::AForm(const std::string& name, const int gradeToSign, const int gradeToExecute):
 	_name(name), _isSigned(false), _gradeToSign(gradeToSign), _gradeToExecute(gradeToExecute)
 {
@@ -97,7 +102,7 @@ const char *AForm::GradeTooHighException::what() const throw()
 
 const char *AForm::GradeTooLowException::what() const throw()
 {
-	return ("AForm: grade too low (Lowest is 150)");
+	return ("AForm: grade too low");
 }
 
 const char *AForm::FormNotSignedException::what() const throw()

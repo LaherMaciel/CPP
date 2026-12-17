@@ -14,6 +14,11 @@
 #include "Bureaucrat.hpp"
 #include <fstream>
 
+PresidentialPardonForm::PresidentialPardonForm()
+	: AForm("PresidentialPardonForm", 25, 5), _target("default")
+{
+}
+
 PresidentialPardonForm::PresidentialPardonForm(const std::string& target)
 	: AForm("PresidentialPardonForm", 25, 5), _target(target)
 {

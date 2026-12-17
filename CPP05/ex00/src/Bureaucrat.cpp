@@ -12,6 +12,10 @@
 
 #include "Bureaucrat.hpp"
 
+Bureaucrat::Bureaucrat(): _name("Default"), _grade(LOWEST_GRADE)
+{
+}
+
 Bureaucrat::Bureaucrat(const std::string& name, int grade):
 	_name(name), _grade(grade)
 {

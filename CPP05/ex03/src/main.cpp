@@ -12,9 +12,12 @@
 
 #include "Bureaucrat.hpp"
 #include "Intern.hpp"
+#include <cstdlib>
+#include <ctime>
 
 int main()
 {
+	std::srand(std::time(NULL));
 	Intern	someRandomIntern;
 	AForm*	form;
 

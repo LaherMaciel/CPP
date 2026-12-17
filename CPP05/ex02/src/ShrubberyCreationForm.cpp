@@ -14,6 +14,11 @@
 #include "Bureaucrat.hpp"
 #include <fstream>
 
+ShrubberyCreationForm::ShrubberyCreationForm()
+	: AForm("ShrubberyCreationForm", 145, 137), _target("default")
+{
+}
+
 ShrubberyCreationForm::ShrubberyCreationForm(const std::string& target)
 	: AForm("ShrubberyCreationForm", 145, 137), _target(target)
 {
@@ -40,7 +45,7 @@ void	ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 	checkExecution(executor);
 	std::ofstream file((_target + "_shrubbery").c_str());
 	if (!file.is_open())
-		return ;
+		throw FileOpenException();
 	file <<	"       ###\n"
 			"      #o###\n"
 			"    #####o###\n"
@@ -49,4 +54,9 @@ void	ShrubberyCreationForm::execute(const Bureaucrat& executor) const
 			"    # }|{  #\n"
 			"      }|{\n";
 	file.close();
+}
+
+const char* ShrubberyCreationForm::FileOpenException::what() const throw()
+{
+	return ("ShrubberyCreationForm: could not create the shrubbery file");
 }

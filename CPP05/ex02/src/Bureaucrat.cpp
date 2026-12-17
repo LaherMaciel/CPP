@@ -13,6 +13,10 @@
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
 
+Bureaucrat::Bureaucrat(): _name("Default"), _grade(LOWEST_GRADE)
+{
+}
+
 Bureaucrat::Bureaucrat(const std::string& name, int grade): _name(name), _grade(grade)
 {
 	if (_grade < HIGHEST_GRADE)
