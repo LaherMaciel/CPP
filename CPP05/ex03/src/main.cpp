@@ -18,20 +18,22 @@
 int main()
 {
 	std::srand(std::time(NULL));
-	Intern	someRandomIntern;
-	AForm*	form;
+	Intern		someRandomIntern;
+	Bureaucrat	boss("Boss", 1);
+	std::string	names[4] = {"shrubbery creation", "robotomy request",
+		"presidential pardon", "coffee form"};
+	AForm*		form;
 
-	form = someRandomIntern.makeForm("robotomy request", "Bender");
-	if (form)
+	for (int i = 0; i < 4; i++)
 	{
-		Bureaucrat  boss("Boss", 1);
-		boss.signForm(*form);
-		boss.executeForm(*form);
-		delete form;
+		form = someRandomIntern.makeForm(names[i], "Bender");
+		if (form)
+		{
+			boss.signForm(*form);
+			boss.executeForm(*form);
+			delete form;
+		}
+		std::cout << std::endl;
 	}
-
-	form = someRandomIntern.makeForm("CoffeeForm", "nobody");
-	if (form)
-		delete form;
 	return (0);
 }

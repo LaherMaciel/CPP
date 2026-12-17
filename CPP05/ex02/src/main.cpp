@@ -105,10 +105,38 @@ void	executionTests()
 	}
 }
 
+void	failureTests()
+{
+	try
+	{
+		Bureaucrat				best("Best", 1);
+		PresidentialPardonForm	unsignedForm("Nobody");
+		ShrubberyCreationForm	noFolder("no/such/folder/home");
+
+		std::cout << std::endl << std::endl;
+		printTitle("FORM FAILURE TESTS", '-');
+		std::cout << std::endl;
+
+		printTitle("Execute before signing", ' ');
+		best.executeForm(unsignedForm);
+		std::cout << std::endl;
+
+		printTitle("Shrubbery file cannot be created", ' ');
+		best.signForm(noFolder);
+		best.executeForm(noFolder);
+		std::cout << std::endl;
+	}
+	catch (std::exception& e)
+	{
+		std::cout << e.what() << std::endl;
+	}
+}
+
 int main()
 {
-	srand(time(NULL));
+	std::srand(std::time(NULL));
 	signingTests();
 	executionTests();
+	failureTests();
 	return (0);
 }

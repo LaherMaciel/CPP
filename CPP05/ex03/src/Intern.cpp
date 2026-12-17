@@ -52,8 +52,3 @@ AForm* Intern::makeForm(const std::string& formName, const std::string& target)
 		<< ": form not found" << std::endl;
 	return (NULL);
 }
-
-const char* Intern::FormNotFoundException::what() const throw()
-{
-	return ("Intern: form name not found");
-}
