@@ -37,7 +37,7 @@ static AForm* makePresidential(const std::string& target)
 AForm* Intern::makeForm(const std::string& formName, const std::string& target)
 {
 	std::string names[3]
-		= {"ShrubberyCreationForm", "RobotomyRequestForm", "PresidentialPardonForm"};
+		= {"shrubbery creation", "robotomy request", "presidential pardon"};
 	AForm* (*makers[3])(const std::string&)
 		= {makeShrubbery, makeRobotomy, makePresidential};
 	for (int i = 0; i < 3; i++)

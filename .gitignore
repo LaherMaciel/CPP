@@ -206,6 +206,8 @@ en.subject*
 
 
 # 42 project binaries (extensionless — will not match .cpp/.hpp sources)
+CPP05/ex00/bureaucrat
+CPP05/ex01/form
 CPP06/ex00/convert
 CPP06/ex01/serializer
 CPP06/ex02/identify
@@ -218,3 +220,6 @@ CPP08/ex02/mutantstack
 CPP09/ex00/btc
 CPP09/ex01/RPN
 CPP09/ex02/PmergeMe
+
+# Local tooling
+pixel-agents/

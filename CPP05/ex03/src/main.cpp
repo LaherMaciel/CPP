@@ -18,7 +18,7 @@ int main()
 	Intern	someRandomIntern;
 	AForm*	form;
 
-	form = someRandomIntern.makeForm("RobotomyRequestForm", "Bender");
+	form = someRandomIntern.makeForm("robotomy request", "Bender");
 	if (form)
 	{
 		Bureaucrat  boss("Boss", 1);
