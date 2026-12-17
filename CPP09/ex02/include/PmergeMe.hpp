@@ -17,8 +17,6 @@
 # include <deque>
 # include <string>
 # include <iostream>
-# include <utility>
-# include <algorithm>
 # include <cstddef>
 
 // ex00 burned std::map, ex01 burned std::stack.
@@ -44,26 +42,27 @@ class PmergeMe
 		~PmergeMe(void);
 		PmergeMe&	operator=(PmergeMe const& other);
 
-		void	runVector(int argc, char **argv);
-		void	runDeque(int argc, char **argv);
+		// Prints the four lines the subject asks for:
+		// Before, After, time with the first container, time with the second.
+		void	run(int argc, char **argv);
 
 	private:
 		std::vector<int>	_vector;
 		std::deque<int>		_deque;
+
+		// Each returns the microseconds spent on parse + sort, nothing printed
+		// inside the timed region.
+		double	runVector(int argc, char **argv);
+		double	runDeque(int argc, char **argv);
 
 		void	sortVector(void);
 		void	sortDeque(void);
 
 		// Generic over the container, and PRIVATE. A member may already
 		// name _vector and _deque, so nothing needs a getter.
+		// Parsing is data management, not the algorithm, so one template is fine.
 		template <typename T>
 		void	parse(T& container, int argc, char **argv);
-
-		// T is the source container, P the container of pairs -- two different
-		// types, so two template parameters. Works for vector and deque alike.
-		template <typename T, typename P>
-		void	makePairs(T const& src, P& pairs,
-					int& straggler, bool& hasStraggler);
 };
 
 

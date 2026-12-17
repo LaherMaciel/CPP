@@ -17,8 +17,6 @@
 #include <sstream>
 #include <cctype>
 #include <iomanip>
-#include <algorithm>
-#include <utility>
 #include <sys/time.h>
 
 PmergeMe::PmergeMe(void) {}
@@ -36,6 +34,20 @@ PmergeMe&	PmergeMe::operator=(PmergeMe const& other)
 		_deque = other._deque;
 	}
 	return (*this);
+}
+
+// Output order is fixed by the subject: Before, After, then one time line per
+// container. runVector prints "Before:" itself, between its parse and its sort,
+// because that is the only moment the parsed sequence is still unsorted.
+// A bad token throws from runVector's parse, before anything is printed.
+void	PmergeMe::run(int argc, char **argv)
+{
+	double	vectorTime = runVector(argc, argv);
+	double	dequeTime = runDeque(argc, argv);
+
+	printContainer("After: ", _vector);
+	printTime("vector", _vector.size(), vectorTime);
+	printTime("deque", _deque.size(), dequeTime);
 }
 
 // One token -> one int. Digits only: no sign at all, not even '+'.

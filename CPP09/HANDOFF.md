@@ -50,7 +50,7 @@ In this repo the assistant is called **Wally**.
 |---|---|
 | **ex00 BitcoinExchange** | **COMPLETE.** Two NEMESIS passes, valgrind clean on all four paths, 8/8 compiler matrix incl. clang `-Weverything`, ASan+UBSan clean, 120 000 differential lines zero mismatches. Ready for evaluation. |
 | **ex01 RPN** | **COMPLETE.** All three subject examples exact, `(1 + 1)` → `Error`, valgrind clean, UBSan clean, 6000-case differential fuzz zero mismatches, OCF verified. |
-| **ex02 PmergeMe** | **In progress — steps 1 and 2 of 5 done.** Builds clean, runs, pairs correctly. The sort itself is not written yet. |
+| **ex02 PmergeMe** | **COMPLETE 2026-12-15 (written by Claude on request; Laher has NOT yet walked through it).** `sortBlocks` steps 1-6 in both files, 4-line output fixed. Every permutation n=1..11 sorted, worst case = F(n) exactly (n=9 -> 19). 3000 distinct: 30 372 comparisons (floor 30 332). ASan+UBSan clean to 20 000. |
 
 ### ex00 evaluation defence — memorise this one
 
@@ -160,14 +160,18 @@ k = 10  ->  3 2 5 4 10 9 8 7 6
 
 ### Remaining order of attack
 
-- [ ] `sortBlocks` steps 1–6 in `PmergeMeVector.cpp`, one step per exchange
-- [ ] Wire `sortVector` to wrap ints in 1-element blocks, call it, unwrap
-- [ ] Delete the temporary `a= b=` debug loop
-- [ ] Port to `sortDeque` — **written separately, not templated.** The subject
-      wants the two implementations visible side by side so the timing means
-      something
-- [ ] Verify `After:` is sorted, and `./PmergeMe $(shuf -i 1-100000 -n 3000 | tr '\n' ' ')`
-- [ ] valgrind + UBSan, then NEMESIS Mode 1 on ex02
+- [x] `sortBlocks` steps 1–6 in `PmergeMeVector.cpp`
+- [x] Wire `sortVector` to wrap ints in 1-element blocks, call it, unwrap
+- [x] Delete the temporary `a= b=` debug loop (and `makePairs`, superseded by blocks)
+- [x] Port to `sortDeque` — written separately, not templated
+- [x] Verify `After:` is sorted at 3000; ASan+UBSan clean
+- [x] Output is now exactly 4 lines (subject p.14): `PmergeMe::run` prints
+      Before / After / vector time / deque time. Before it printed 6.
+- [x] Step 6 chain holds `Block const*` (borrowed from losers/winners/straggler),
+      not blocks: C++98 has no move, so inserting blocks deep-copied every block
+      after the insertion point. deque at 3000 went 610 ms -> ~70 ms.
+- [ ] **Laher walks through `sortBlocks` himself before any evaluation**
+- [ ] valgrind on Linux, then NEMESIS Mode 1 + Mode 2 on ex02
 - [ ] NEMESIS Mode 2 (interrogation) on ex00 and ex01 — still pending
 
 ---
